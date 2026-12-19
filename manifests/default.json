@@ -1,6 +1,6 @@
 {
   "name": "MyOwnLLM Default",
-  "version": "26",
+  "version": "28",
   "ttl_minutes": 60,
   "default_family": "gemma4",
   "headroom_gb": {
@@ -40,8 +40,8 @@
     "embed": {
       "label": "Embed",
       "tiers": [
-        { "min_vram_gb": 0, "min_ram_gb": 4, "min_unified_ram_gb": 8, "disk_mb": 622, "model": "embeddinggemma",   "fallback": "nomic-embed-text" },
-        { "min_vram_gb": 0, "min_ram_gb": 2, "min_unified_ram_gb": 4, "disk_mb": 274, "model": "nomic-embed-text", "fallback": "all-minilm"       },
+        { "min_vram_gb": 0, "min_ram_gb": 4, "min_unified_ram_gb": 8, "disk_mb": 319, "model": "embeddinggemma",   "fallback": "nomic-embed-text" },
+        { "min_vram_gb": 0, "min_ram_gb": 2, "min_unified_ram_gb": 4, "disk_mb": 140, "model": "nomic-embed-text", "fallback": "all-minilm"       },
         { "min_vram_gb": 0, "min_ram_gb": 0, "min_unified_ram_gb": 0, "disk_mb": 46,  "model": "all-minilm",       "fallback": "all-minilm"       }
       ]
     },
@@ -57,37 +57,57 @@
   },
   "families": {
     "gemma4": {
-      "label": "Gemma 4",
-      "description": "Google's general-purpose chat models. A safe default — handles writing, summarising, and everyday questions well.",
+      "label": "Everyday · Gemma 4",
+      "description": "Chat, writing and images. Gemma 4 runs on most desktops. Small devices use a compact Qwen model.",
       "default_mode": "text",
       "modes": {
         "text": {
           "label": "Text",
           "tiers": [
-            { "min_vram_gb": 24, "min_ram_gb": 24, "min_unified_ram_gb": 32, "disk_mb": 19000, "model": "gemma4:31b", "fallback": "gemma4:26b" },
-            { "min_vram_gb": 18, "min_ram_gb": 18, "min_unified_ram_gb": 24, "disk_mb": 17000, "model": "gemma4:26b", "fallback": "gemma4:12b" },
-            { "min_vram_gb": 12, "min_ram_gb": 14, "min_unified_ram_gb": 16, "disk_mb": 8100,  "model": "gemma4:12b", "fallback": "gemma4:e4b" },
-            { "min_vram_gb": 6,  "min_ram_gb": 8,  "min_unified_ram_gb": 12, "disk_mb": 7500,  "model": "gemma4:e4b", "fallback": "gemma4:e2b" },
-            { "min_vram_gb": 0,  "min_ram_gb": 0,  "min_unified_ram_gb": 8,  "disk_mb": 5600,  "model": "gemma4:e2b", "fallback": "gemma4:e2b" }
+            { "min_vram_gb": 28, "min_ram_gb": 26, "min_unified_ram_gb": 39, "disk_mb": 17979, "model": "gemma4:31b", "fallback": "gemma4:26b" },
+            { "min_vram_gb": 22, "min_ram_gb": 21, "min_unified_ram_gb": 28, "disk_mb": 14910, "model": "gemma4:26b", "fallback": "gemma4:12b" },
+            { "min_vram_gb": 11, "min_ram_gb": 11, "min_unified_ram_gb": 15, "disk_mb": 6820, "model": "gemma4:12b", "fallback": "gemma4:e4b" },
+            { "min_vram_gb": 7.75, "min_ram_gb": 8, "min_unified_ram_gb": 11, "disk_mb": 5862, "model": "gemma4:e4b", "fallback": "gemma4:e2b" },
+            { "min_vram_gb": 5.75, "min_ram_gb": 6, "min_unified_ram_gb": 7.5, "disk_mb": 4136, "model": "gemma4:e2b", "fallback": "qwen3.5:2b" },
+            { "min_vram_gb": 3.5, "min_ram_gb": 3.5, "min_unified_ram_gb": 5.5, "disk_mb": 1859, "model": "qwen3.5:2b", "fallback": "qwen3.5:0.8b" },
+            { "min_vram_gb": 0, "min_ram_gb": 0, "min_unified_ram_gb": 0, "disk_mb": 704, "model": "qwen3.5:0.8b", "fallback": "qwen3.5:0.8b" }
           ]
         }
       }
     },
     "qwen3.6": {
-      "label": "Qwen 3.6",
-      "description": "Alibaba's models — best for math, coding, and conversations in non-English languages.",
+      "label": "Code · Qwen",
+      "description": "Coding, tool use and multilingual chat. Qwen4 on large workstations, Qwen 3.6 or 3.5 on smaller machines.",
       "default_mode": "text",
       "modes": {
         "text": {
           "label": "Text",
           "tiers": [
-            { "min_vram_gb": 80, "min_ram_gb": 80, "min_unified_ram_gb": 96, "disk_mb": 74000, "model": "qwen3.5:122b", "fallback": "qwen3.6:35b"  },
-            { "min_vram_gb": 28, "min_ram_gb": 28, "min_unified_ram_gb": 36, "disk_mb": 24000, "model": "qwen3.6:35b",  "fallback": "qwen3.6:27b"  },
-            { "min_vram_gb": 20, "min_ram_gb": 20, "min_unified_ram_gb": 26, "disk_mb": 17000, "model": "qwen3.6:27b",  "fallback": "qwen3.5:9b"   },
-            { "min_vram_gb": 8,  "min_ram_gb": 9,  "min_unified_ram_gb": 12, "disk_mb": 5800,  "model": "qwen3.5:9b",   "fallback": "qwen3.5:4b"   },
-            { "min_vram_gb": 4,  "min_ram_gb": 5,  "min_unified_ram_gb": 8,  "disk_mb": 2500,  "model": "qwen3.5:4b",   "fallback": "qwen3.5:2b"   },
-            { "min_vram_gb": 2,  "min_ram_gb": 3,  "min_unified_ram_gb": 6,  "disk_mb": 1500,  "model": "qwen3.5:2b",   "fallback": "qwen3.5:0.8b" },
-            { "min_vram_gb": 0,  "min_ram_gb": 0,  "min_unified_ram_gb": 0,  "disk_mb": 700,   "model": "qwen3.5:0.8b", "fallback": "qwen3.5:0.8b" }
+            { "min_vram_gb": 88, "min_ram_gb": 88, "min_unified_ram_gb": 111, "disk_mb": 73858, "model": "qwen3.5:122b", "fallback": "qwen4:35b-a3b" },
+            { "min_vram_gb": 40, "min_ram_gb": 40, "min_unified_ram_gb": 47, "disk_mb": 31960, "model": "qwen4:35b-a3b", "fallback": "qwen3.6:35b" },
+            { "min_vram_gb": 27, "min_ram_gb": 27, "min_unified_ram_gb": 35, "disk_mb": 21967, "model": "qwen3.6:35b", "fallback": "qwen3.6:27b" },
+            { "min_vram_gb": 22, "min_ram_gb": 22, "min_unified_ram_gb": 28, "disk_mb": 16923, "model": "qwen3.6:27b", "fallback": "qwen3.5:9b" },
+            { "min_vram_gb": 9.5, "min_ram_gb": 10, "min_unified_ram_gb": 15, "disk_mb": 6293, "model": "qwen3.5:9b", "fallback": "qwen3.5:4b" },
+            { "min_vram_gb": 5.5, "min_ram_gb": 6, "min_unified_ram_gb": 7.5, "disk_mb": 3256, "model": "qwen3.5:4b", "fallback": "qwen3.5:2b" },
+            { "min_vram_gb": 3.5, "min_ram_gb": 3.5, "min_unified_ram_gb": 5.5, "disk_mb": 1859, "model": "qwen3.5:2b", "fallback": "qwen3.5:0.8b" },
+            { "min_vram_gb": 0, "min_ram_gb": 0, "min_unified_ram_gb": 0, "disk_mb": 704, "model": "qwen3.5:0.8b", "fallback": "qwen3.5:0.8b" }
+          ]
+        }
+      }
+    },
+    "reasoning": {
+      "label": "Reasoning · GPT-OSS",
+      "description": "Text reasoning with GPT-OSS 20B. Smaller systems use Qwen. Choose Everyday for image input.",
+      "default_mode": "text",
+      "modes": {
+        "text": {
+          "label": "Text",
+          "tiers": [
+            { "min_vram_gb": 15.5, "min_ram_gb": 16, "min_unified_ram_gb": 23, "disk_mb": 11549, "model": "gpt-oss:20b", "fallback": "qwen3.5:9b" },
+            { "min_vram_gb": 9.5, "min_ram_gb": 10, "min_unified_ram_gb": 15, "disk_mb": 6293, "model": "qwen3.5:9b", "fallback": "qwen3.5:4b" },
+            { "min_vram_gb": 5.5, "min_ram_gb": 6, "min_unified_ram_gb": 7.5, "disk_mb": 3256, "model": "qwen3.5:4b", "fallback": "qwen3.5:2b" },
+            { "min_vram_gb": 3.5, "min_ram_gb": 3.5, "min_unified_ram_gb": 5.5, "disk_mb": 1859, "model": "qwen3.5:2b", "fallback": "qwen3.5:0.8b" },
+            { "min_vram_gb": 0, "min_ram_gb": 0, "min_unified_ram_gb": 0, "disk_mb": 704, "model": "qwen3.5:0.8b", "fallback": "qwen3.5:0.8b" }
           ]
         }
       }
